@@ -1,0 +1,1148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Construction Firm | Building Excellence Since 2000</title>
+  <meta name="description" content="A leading construction firm delivering residential, commercial, and infrastructure projects with 25+ years of experience. 500+ projects completed with 98% client satisfaction.">
+  <meta name="keywords" content="construction, building, residential, commercial, infrastructure, contractor">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    :root {
+      --orange: #c8623a;
+      --orange-hover: #b5522f;
+      --orange-light: #e07a52;
+      --orange-pale: rgba(200,98,58,0.1);
+      --dark: #1c1c1c;
+      --dark2: #242424;
+      --dark3: #2e2e2e;
+      --charcoal: #3a3a3a;
+      --gray: #6b6b6b;
+      --mid-gray: #999;
+      --light-gray: #f7f5f2;
+      --lighter-gray: #faf9f7;
+      --border: #e8e2db;
+      --white: #ffffff;
+      --ff-display: 'Playfair Display', Georgia, serif;
+      --ff-body: 'Inter', sans-serif;
+      --shadow-sm: 0 2px 12px rgba(0,0,0,0.06);
+      --shadow-md: 0 8px 32px rgba(0,0,0,0.1);
+      --shadow-lg: 0 24px 64px rgba(0,0,0,0.14);
+      --shadow-xl: 0 40px 100px rgba(0,0,0,0.18);
+      --radius: 12px;
+      --transition: 0.3s cubic-bezier(0.4,0,0.2,1);
+    }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body { font-family: var(--ff-body); color: var(--dark); background: var(--white); overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+    img { display: block; max-width: 100%; }
+    a { text-decoration: none; color: inherit; }
+
+    /* ───── SCROLLBAR ───── */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--dark); }
+    ::-webkit-scrollbar-thumb { background: var(--orange); border-radius: 3px; }
+
+    /* ───── NAVBAR ───── */
+    #navbar {
+      position: fixed; top: 0; left: 0; width: 100%; z-index: 9000;
+      height: 80px; display: flex; align-items: center;
+      padding: 0 64px;
+      background: rgba(20,20,20,0.96);
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      transition: height var(--transition), background var(--transition);
+    }
+    #navbar.scrolled { height: 68px; background: rgba(15,15,15,0.99); }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; width: 100%; max-width: 1240px; margin: 0 auto; }
+
+    /* Logo */
+    .nav-logo { display: flex; align-items: center; gap: 12px; }
+    .logo-mark {
+      width: 42px; height: 42px; background: var(--orange); border-radius: 8px;
+      display: grid; place-items: center;
+      font-family: var(--ff-display); font-weight: 900; font-size: 20px; color: #fff;
+      flex-shrink: 0; letter-spacing: -1px;
+    }
+    .logo-text-wrap { display: flex; flex-direction: column; }
+    .logo-name { font-family: var(--ff-display); font-size: 21px; font-weight: 800; color: #fff; line-height: 1.1; letter-spacing: -0.3px; }
+    .logo-sub { font-size: 9px; color: rgba(255,255,255,0.35); letter-spacing: 3px; text-transform: uppercase; margin-top: 1px; }
+
+    /* Nav links */
+    .nav-menu { display: flex; align-items: center; gap: 36px; list-style: none; }
+    .nav-menu a {
+      font-size: 14px; font-weight: 400; color: rgba(255,255,255,0.72);
+      letter-spacing: 0.2px; transition: color var(--transition); position: relative; padding-bottom: 2px;
+    }
+    .nav-menu a::after { content: ''; position: absolute; bottom: -2px; left: 0; width: 0; height: 1.5px; background: var(--orange); transition: width var(--transition); border-radius: 2px; }
+    .nav-menu a:hover, .nav-menu a.active { color: #fff; }
+    .nav-menu a:hover::after, .nav-menu a.active::after { width: 100%; }
+
+    /* Nav CTA */
+    .nav-cta-btn {
+      background: var(--orange); color: #fff; font-size: 13.5px; font-weight: 600;
+      padding: 10px 24px; border-radius: 7px; letter-spacing: 0.2px;
+      transition: background var(--transition), transform var(--transition), box-shadow var(--transition);
+      white-space: nowrap;
+    }
+    .nav-cta-btn:hover { background: var(--orange-hover); transform: translateY(-1px); box-shadow: 0 8px 20px rgba(200,98,58,0.4); }
+
+    /* Mobile toggle */
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; }
+    .hamburger span { display: block; width: 24px; height: 2px; background: #fff; border-radius: 2px; transition: all var(--transition); }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* Mobile nav */
+    .mobile-nav {
+      position: fixed; top: 80px; left: 0; width: 100%; background: rgba(15,15,15,0.98);
+      backdrop-filter: blur(20px); z-index: 8999;
+      max-height: 0; overflow: hidden; transition: max-height 0.4s ease;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .mobile-nav.open { max-height: 400px; }
+    .mobile-nav-inner { padding: 28px 24px 32px; display: flex; flex-direction: column; gap: 4px; }
+    .mobile-nav a { color: rgba(255,255,255,0.75); font-size: 16px; padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.06); display: flex; justify-content: space-between; align-items: center; transition: color var(--transition); }
+    .mobile-nav a:last-child { border-bottom: none; }
+    .mobile-nav a:hover { color: var(--orange); }
+    .mobile-nav-cta { margin-top: 16px; }
+    .mobile-nav-cta a { background: var(--orange); border-radius: 8px; padding: 14px 24px !important; justify-content: center !important; color: #fff !important; font-weight: 600; border: none !important; }
+
+    /* ───── HERO ───── */
+    #hero {
+      min-height: 100vh; position: relative; display: flex; align-items: center;
+      overflow: hidden; background: #111;
+    }
+    .hero-bg-img {
+      position: absolute; inset: 0;
+      background: url('https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=1920&q=85') center/cover no-repeat;
+      transform-origin: center; animation: heroScale 14s ease-in-out infinite alternate;
+    }
+    @keyframes heroScale { from { transform: scale(1); } to { transform: scale(1.06); } }
+    .hero-gradient {
+      position: absolute; inset: 0;
+      background: linear-gradient(105deg, rgba(10,10,10,0.92) 40%, rgba(10,10,10,0.55) 75%, rgba(10,10,10,0.3) 100%);
+    }
+    .hero-grain {
+      position: absolute; inset: 0; opacity: 0.04;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-size: 200px;
+    }
+    .hero-content {
+      position: relative; z-index: 2; width: 100%; max-width: 1240px;
+      margin: 0 auto; padding: 140px 64px 120px;
+    }
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: 10px; margin-bottom: 28px;
+      background: rgba(200,98,58,0.12); border: 1px solid rgba(200,98,58,0.35);
+      color: var(--orange-light); padding: 7px 18px; border-radius: 100px;
+      font-size: 11.5px; font-weight: 600; letter-spacing: 2.5px; text-transform: uppercase;
+      animation: fadeUp 0.9s 0.1s both;
+    }
+    .hero-eyebrow i { font-size: 9px; }
+    .hero-headline {
+      font-family: var(--ff-display); font-weight: 900;
+      font-size: clamp(52px, 6.5vw, 92px); line-height: 1.02; letter-spacing: -2px;
+      color: #fff; margin-bottom: 28px; animation: fadeUp 0.9s 0.2s both;
+    }
+    .hero-headline .line2 { display: block; color: var(--orange); }
+    .hero-headline .line3 { display: block; -webkit-text-stroke: 1.5px rgba(255,255,255,0.28); color: transparent; }
+    .hero-sub {
+      font-size: 17px; line-height: 1.75; color: rgba(255,255,255,0.6);
+      max-width: 520px; margin-bottom: 48px; font-weight: 300;
+      animation: fadeUp 0.9s 0.3s both;
+    }
+    .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; animation: fadeUp 0.9s 0.4s both; }
+    .btn { display: inline-flex; align-items: center; gap: 10px; padding: 15px 34px; border-radius: 8px; font-size: 14.5px; font-weight: 600; transition: all var(--transition); cursor: pointer; border: 2px solid transparent; letter-spacing: 0.2px; }
+    .btn-filled { background: var(--orange); color: #fff; border-color: var(--orange); }
+    .btn-filled:hover { background: var(--orange-hover); border-color: var(--orange-hover); transform: translateY(-2px); box-shadow: 0 14px 36px rgba(200,98,58,0.38); }
+    .btn-outline { background: transparent; color: #fff; border-color: rgba(255,255,255,0.28); }
+    .btn-outline:hover { border-color: rgba(255,255,255,0.7); background: rgba(255,255,255,0.06); transform: translateY(-2px); }
+    .btn i { font-size: 13px; transition: transform var(--transition); }
+    .btn:hover i { transform: translateX(3px); }
+
+    /* Hero bottom stats */
+    .hero-bottom {
+      position: absolute; bottom: 0; left: 0; right: 0; z-index: 3;
+      background: linear-gradient(to right, rgba(200,98,58,0.9) 0%, rgba(180,76,42,0.9) 100%);
+      backdrop-filter: blur(10px);
+    }
+    .hero-stats-row { max-width: 1240px; margin: 0 auto; padding: 0 64px; display: grid; grid-template-columns: repeat(4, 1fr); }
+    .hero-stat {
+      padding: 28px 0; text-align: center; position: relative;
+      animation: fadeUp 0.9s 0.5s both;
+    }
+    .hero-stat + .hero-stat::before { content: ''; position: absolute; left: 0; top: 20%; height: 60%; width: 1px; background: rgba(255,255,255,0.2); }
+    .hero-stat-num { font-family: var(--ff-display); font-size: 38px; font-weight: 900; color: #fff; line-height: 1; }
+    .hero-stat-lbl { font-size: 12px; color: rgba(255,255,255,0.75); margin-top: 5px; font-weight: 400; letter-spacing: 0.3px; }
+
+    /* ───── SECTION WRAPPERS ───── */
+    .section-wrap { padding: 120px 64px; }
+    .section-inner { max-width: 1240px; margin: 0 auto; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 10px; margin-bottom: 18px;
+      color: var(--orange); font-size: 11px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase;
+    }
+    .eyebrow::before { content: ''; width: 28px; height: 2px; background: var(--orange); border-radius: 2px; }
+    .h2 { font-family: var(--ff-display); font-size: clamp(34px, 4vw, 52px); font-weight: 800; color: var(--dark); line-height: 1.1; letter-spacing: -1px; margin-bottom: 20px; }
+    .h2 em { color: var(--orange); font-style: normal; }
+    .lead { font-size: 16.5px; line-height: 1.78; color: var(--gray); max-width: 580px; }
+
+    /* ───── ABOUT / APPROACH ───── */
+    #approach { background: var(--light-gray); }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+    .about-visual { position: relative; }
+    .about-img-main {
+      width: 100%; aspect-ratio: 3/4; object-fit: cover;
+      border-radius: 16px; box-shadow: var(--shadow-xl);
+    }
+    .about-img-accent {
+      position: absolute; bottom: -28px; right: -28px;
+      width: 55%; aspect-ratio: 4/3; object-fit: cover;
+      border-radius: 12px; box-shadow: 0 30px 60px rgba(0,0,0,0.25);
+      border: 4px solid var(--white);
+    }
+    .about-badge {
+      position: absolute; top: 32px; left: -24px;
+      background: var(--orange); color: #fff; border-radius: 12px;
+      padding: 22px 26px; box-shadow: 0 20px 48px rgba(200,98,58,0.45);
+      text-align: center;
+    }
+    .about-badge-num { font-family: var(--ff-display); font-size: 44px; font-weight: 900; line-height: 1; }
+    .about-badge-txt { font-size: 11px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; opacity: 0.9; margin-top: 4px; }
+    .about-text { }
+    .about-features { margin-top: 40px; display: flex; flex-direction: column; gap: 0; }
+    .feat-item { display: flex; gap: 18px; padding: 22px 0; border-bottom: 1px solid var(--border); align-items: flex-start; transition: background var(--transition); }
+    .feat-item:first-child { border-top: 1px solid var(--border); }
+    .feat-icon { width: 54px; height: 54px; min-width: 54px; border-radius: 10px; background: var(--orange-pale); display: grid; place-items: center; color: var(--orange); font-size: 21px; transition: background var(--transition); }
+    .feat-item:hover .feat-icon { background: var(--orange); color: #fff; }
+    .feat-title { font-size: 15px; font-weight: 700; color: var(--dark); margin-bottom: 5px; }
+    .feat-desc { font-size: 13.5px; line-height: 1.65; color: var(--gray); }
+    .about-cta { margin-top: 36px; display: flex; gap: 20px; align-items: center; }
+    .about-cta-link { font-size: 14px; font-weight: 600; color: var(--orange); display: flex; align-items: center; gap: 6px; }
+    .about-cta-link:hover { gap: 10px; }
+    .about-cta-link i { transition: transform var(--transition); }
+    .about-cta-link:hover i { transform: translateX(4px); }
+
+    /* ───── SECTORS ───── */
+    #sectors { background: var(--dark); padding: 120px 0; }
+    .sectors-head { max-width: 1240px; margin: 0 auto; padding: 0 64px; display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 32px; margin-bottom: 64px; }
+    .sectors-head .h2 { color: #fff; }
+    .sectors-head .lead { color: rgba(255,255,255,0.52); max-width: 380px; text-align: right; }
+    .sectors-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px; max-width: 1240px; margin: 0 auto; padding: 0 64px; }
+    .sector-card {
+      position: relative; overflow: hidden; cursor: pointer;
+      aspect-ratio: 3/4;
+    }
+    .sector-card:first-child { border-radius: 16px 0 0 16px; }
+    .sector-card:last-child { border-radius: 0 16px 16px 0; }
+    .sector-img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.7s cubic-bezier(0.4,0,0.2,1), filter 0.5s; filter: brightness(0.55) saturate(0.8); }
+    .sector-card:hover .sector-img { transform: scale(1.1); filter: brightness(0.35) saturate(0.6); }
+    .sector-content {
+      position: absolute; inset: 0; padding: 36px 32px;
+      display: flex; flex-direction: column; justify-content: flex-end;
+      background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, transparent 55%);
+      transition: background 0.5s;
+    }
+    .sector-card:hover .sector-content { background: linear-gradient(to top, rgba(180,60,20,0.65) 0%, rgba(0,0,0,0.5) 60%); }
+    .sector-icon-wrap { font-size: 36px; color: var(--orange); margin-bottom: 14px; opacity: 0; transform: translateY(14px); transition: opacity 0.4s, transform 0.4s; }
+    .sector-card:hover .sector-icon-wrap { opacity: 1; transform: translateY(0); }
+    .sector-name { font-family: var(--ff-display); font-size: 26px; font-weight: 800; color: #fff; margin-bottom: 10px; }
+    .sector-blurb { font-size: 13.5px; line-height: 1.65; color: rgba(255,255,255,0.78); max-height: 0; overflow: hidden; transition: max-height 0.5s ease; }
+    .sector-card:hover .sector-blurb { max-height: 100px; }
+    .sector-link { display: inline-flex; align-items: center; gap: 7px; color: var(--orange-light); font-size: 13px; font-weight: 600; margin-top: 14px; opacity: 0; transform: translateX(-12px); transition: opacity 0.4s, transform 0.4s; }
+    .sector-card:hover .sector-link { opacity: 1; transform: translateX(0); }
+
+    /* ───── PROCESS ───── */
+    #process { background: var(--white); }
+    .process-intro { text-align: center; margin-bottom: 72px; }
+    .process-intro .lead { margin: 0 auto; text-align: center; }
+    .process-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; position: relative; }
+    .process-steps::before { content: ''; position: absolute; top: 52px; left: 12%; right: 12%; height: 2px; background: linear-gradient(to right, var(--border), var(--orange), var(--border)); z-index: 0; }
+    .process-step { text-align: center; padding: 0 16px; position: relative; z-index: 1; }
+    .step-num {
+      width: 104px; height: 104px; border-radius: 50%;
+      display: grid; place-items: center; margin: 0 auto 24px;
+      font-family: var(--ff-display); font-size: 32px; font-weight: 900; color: var(--orange);
+      background: var(--white); border: 2px solid var(--border);
+      box-shadow: var(--shadow-sm); transition: all var(--transition);
+      position: relative;
+    }
+    .process-step:hover .step-num { background: var(--orange); color: #fff; border-color: var(--orange); box-shadow: 0 16px 40px rgba(200,98,58,0.35); transform: translateY(-4px); }
+    .step-title { font-size: 17px; font-weight: 700; color: var(--dark); margin-bottom: 10px; }
+    .step-desc { font-size: 13.5px; line-height: 1.65; color: var(--gray); }
+
+    /* ───── STATS BANNER ───── */
+    .stats-banner { background: var(--orange); }
+    .stats-row { max-width: 1240px; margin: 0 auto; padding: 60px 64px; display: grid; grid-template-columns: repeat(4, 1fr); text-align: center; gap: 0; }
+    .sstat { position: relative; }
+    .sstat + .sstat::before { content: ''; position: absolute; left: 0; top: 10%; height: 80%; width: 1px; background: rgba(255,255,255,0.22); }
+    .sstat-num { font-family: var(--ff-display); font-size: 54px; font-weight: 900; color: #fff; line-height: 1; }
+    .sstat-lbl { font-size: 13px; font-weight: 500; color: rgba(255,255,255,0.78); margin-top: 8px; }
+
+    /* ───── PROJECTS ───── */
+    #projects { background: var(--lighter-gray); }
+    .projects-header { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 24px; margin-bottom: 40px; }
+    .projects-filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 48px; }
+    .filter-pill {
+      padding: 8px 20px; border-radius: 100px; border: 1.5px solid var(--border);
+      background: transparent; font-family: var(--ff-body); font-size: 13px; font-weight: 500;
+      color: var(--gray); cursor: pointer; transition: all var(--transition);
+    }
+    .filter-pill:hover { border-color: var(--orange); color: var(--orange); }
+    .filter-pill.active { background: var(--orange); border-color: var(--orange); color: #fff; }
+    .projects-mosaic { display: grid; grid-template-columns: repeat(12, 1fr); grid-template-rows: auto; gap: 20px; }
+    .proj-card { border-radius: var(--radius); overflow: hidden; background: var(--white); box-shadow: var(--shadow-sm); transition: transform var(--transition), box-shadow var(--transition); cursor: pointer; position: relative; }
+    .proj-card:hover { transform: translateY(-6px); box-shadow: var(--shadow-lg); }
+    .proj-card.span-7 { grid-column: span 7; }
+    .proj-card.span-5 { grid-column: span 5; }
+    .proj-card.span-4 { grid-column: span 4; }
+    .proj-img-wrap { overflow: hidden; position: relative; }
+    .proj-img { width: 100%; object-fit: cover; transition: transform 0.6s cubic-bezier(0.4,0,0.2,1); display: block; }
+    .proj-card.span-7 .proj-img { height: 360px; }
+    .proj-card.span-5 .proj-img { height: 360px; }
+    .proj-card.span-4 .proj-img { height: 260px; }
+    .proj-card:hover .proj-img { transform: scale(1.06); }
+    .proj-badge { position: absolute; top: 16px; left: 16px; background: var(--orange); color: #fff; font-size: 10px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; padding: 5px 12px; border-radius: 5px; }
+    .proj-year { position: absolute; top: 16px; right: 16px; background: rgba(0,0,0,0.6); color: rgba(255,255,255,0.85); font-size: 11px; font-weight: 500; padding: 4px 10px; border-radius: 4px; backdrop-filter: blur(6px); }
+    .proj-body { padding: 22px 24px 24px; }
+    .proj-title { font-family: var(--ff-display); font-size: 19px; font-weight: 800; color: var(--dark); margin-bottom: 8px; line-height: 1.2; }
+    .proj-meta { display: flex; gap: 16px; flex-wrap: wrap; }
+    .proj-meta span { font-size: 12.5px; color: var(--mid-gray); display: flex; align-items: center; gap: 5px; }
+    .proj-meta i { color: var(--orange); font-size: 11px; }
+
+    /* ───── TESTIMONIALS ───── */
+    #testimonials { background: var(--dark); padding: 120px 64px; }
+    .test-inner { max-width: 1240px; margin: 0 auto; }
+    .test-inner .h2 { color: #fff; }
+    .test-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 56px; }
+    .test-card {
+      background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);
+      border-radius: var(--radius); padding: 36px; transition: all var(--transition);
+    }
+    .test-card:hover { background: rgba(255,255,255,0.07); border-color: rgba(200,98,58,0.3); transform: translateY(-4px); }
+    .test-stars { display: flex; gap: 4px; color: var(--orange); font-size: 14px; margin-bottom: 20px; }
+    .test-text { font-size: 15px; line-height: 1.78; color: rgba(255,255,255,0.68); font-style: italic; margin-bottom: 28px; }
+    .test-author { display: flex; align-items: center; gap: 14px; }
+    .test-avatar { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; border: 2px solid var(--orange); flex-shrink: 0; }
+    .test-name { font-size: 14px; font-weight: 700; color: #fff; }
+    .test-role { font-size: 12px; color: rgba(255,255,255,0.45); margin-top: 2px; }
+
+    /* ───── CONTACT ───── */
+    #contact { background: var(--light-gray); }
+    .contact-grid { display: grid; grid-template-columns: 5fr 7fr; gap: 72px; align-items: start; }
+    .contact-info { }
+    .contact-info .lead { margin-bottom: 44px; }
+    .cinfo-items { display: flex; flex-direction: column; gap: 24px; }
+    .cinfo-item { display: flex; gap: 18px; align-items: flex-start; }
+    .cinfo-icon { width: 52px; height: 52px; min-width: 52px; border-radius: 10px; background: var(--orange); color: #fff; display: grid; place-items: center; font-size: 18px; box-shadow: 0 8px 20px rgba(200,98,58,0.3); }
+    .cinfo-label { font-size: 11px; font-weight: 700; color: var(--mid-gray); text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 5px; }
+    .cinfo-val { font-size: 15px; color: var(--dark); font-weight: 500; line-height: 1.5; }
+    .contact-social { margin-top: 40px; }
+    .contact-social p { font-size: 12px; font-weight: 700; color: var(--mid-gray); text-transform: uppercase; letter-spacing: 1.5px; margin-bottom: 14px; }
+    .social-icons { display: flex; gap: 10px; }
+    .social-icon { width: 42px; height: 42px; border-radius: 8px; border: 1.5px solid var(--border); display: grid; place-items: center; color: var(--gray); font-size: 15px; transition: all var(--transition); }
+    .social-icon:hover { background: var(--orange); border-color: var(--orange); color: #fff; transform: translateY(-2px); }
+
+    /* Form */
+    .contact-form-card { background: var(--white); border-radius: 18px; padding: 48px 52px; box-shadow: var(--shadow-lg); }
+    .contact-form-card h3 { font-family: var(--ff-display); font-size: 26px; font-weight: 800; color: var(--dark); margin-bottom: 36px; }
+    .form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .fgrp { margin-bottom: 20px; }
+    .fgrp label { display: block; font-size: 11.5px; font-weight: 700; color: var(--dark); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; }
+    .fgrp input, .fgrp select, .fgrp textarea {
+      width: 100%; padding: 13px 17px; border: 1.5px solid var(--border); border-radius: 8px;
+      font-family: var(--ff-body); font-size: 14.5px; color: var(--dark); background: var(--light-gray);
+      transition: all var(--transition); outline: none; -webkit-appearance: none;
+    }
+    .fgrp input:focus, .fgrp select:focus, .fgrp textarea:focus {
+      border-color: var(--orange); background: #fff;
+      box-shadow: 0 0 0 4px rgba(200,98,58,0.08);
+    }
+    .fgrp textarea { resize: vertical; min-height: 120px; line-height: 1.6; }
+    .fgrp select { cursor: pointer; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23999' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 16px center; padding-right: 40px; }
+    .form-check { display: flex; gap: 10px; align-items: flex-start; margin-bottom: 24px; }
+    .form-check input[type="checkbox"] { width: 18px; height: 18px; min-width: 18px; border: 1.5px solid var(--border); border-radius: 4px; cursor: pointer; margin-top: 1px; accent-color: var(--orange); }
+    .form-check label { font-size: 13px; color: var(--gray); line-height: 1.5; cursor: pointer; }
+    .form-check label a { color: var(--orange); }
+    .submit-btn {
+      width: 100%; padding: 16px; background: var(--orange); color: #fff; border: none;
+      border-radius: 9px; font-family: var(--ff-body); font-size: 15.5px; font-weight: 700;
+      cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 10px;
+      transition: all var(--transition); letter-spacing: 0.3px;
+    }
+    .submit-btn:hover { background: var(--orange-hover); transform: translateY(-2px); box-shadow: 0 14px 36px rgba(200,98,58,0.38); }
+    .submit-btn.success { background: #27ae60; }
+
+    /* ───── MAP STRIP ───── */
+    .map-strip { height: 380px; position: relative; overflow: hidden; }
+    .map-strip iframe { width: 100%; height: 100%; border: 0; filter: grayscale(40%) contrast(1.05); }
+    .map-overlay { position: absolute; inset: 0; pointer-events: none; box-shadow: inset 0 0 60px rgba(0,0,0,0.25); }
+
+    /* ───── FOOTER ───── */
+    footer { background: #0f0f0f; padding: 88px 64px 40px; }
+    .footer-inner { max-width: 1240px; margin: 0 auto; }
+    .footer-top { display: grid; grid-template-columns: 2.2fr 1fr 1fr 1.4fr; gap: 60px; padding-bottom: 60px; border-bottom: 1px solid rgba(255,255,255,0.07); }
+    .footer-brand-desc { font-size: 14px; line-height: 1.78; color: rgba(255,255,255,0.45); margin-top: 20px; max-width: 290px; }
+    .footer-socials { display: flex; gap: 10px; margin-top: 28px; }
+    .fsoc { width: 38px; height: 38px; border-radius: 7px; border: 1px solid rgba(255,255,255,0.1); display: grid; place-items: center; color: rgba(255,255,255,0.45); font-size: 14px; transition: all var(--transition); }
+    .fsoc:hover { background: var(--orange); border-color: var(--orange); color: #fff; transform: translateY(-2px); }
+    .fcol h4 { font-size: 11px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; color: rgba(255,255,255,0.4); margin-bottom: 22px; }
+    .fcol ul { list-style: none; display: flex; flex-direction: column; gap: 11px; }
+    .fcol ul li a { font-size: 14px; color: rgba(255,255,255,0.55); display: flex; align-items: center; gap: 7px; transition: color var(--transition); }
+    .fcol ul li a::before { content: ''; width: 0; height: 1px; background: var(--orange); transition: width var(--transition); }
+    .fcol ul li a:hover { color: #fff; }
+    .fcol ul li a:hover::before { width: 12px; }
+    .footer-newsletter p { font-size: 13.5px; line-height: 1.6; color: rgba(255,255,255,0.45); margin-bottom: 18px; }
+    .newsletter-form { display: flex; gap: 8px; }
+    .newsletter-form input { flex: 1; padding: 11px 16px; background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.1); border-radius: 7px; font-family: var(--ff-body); font-size: 13.5px; color: #fff; outline: none; transition: border-color var(--transition); }
+    .newsletter-form input::placeholder { color: rgba(255,255,255,0.3); }
+    .newsletter-form input:focus { border-color: var(--orange); }
+    .newsletter-form button { padding: 11px 18px; background: var(--orange); border: none; border-radius: 7px; color: #fff; cursor: pointer; font-size: 13px; font-weight: 600; transition: background var(--transition); white-space: nowrap; }
+    .newsletter-form button:hover { background: var(--orange-hover); }
+    .footer-bottom { padding-top: 28px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
+    .footer-copy { font-size: 13px; color: rgba(255,255,255,0.3); }
+    .footer-legal { display: flex; gap: 24px; }
+    .footer-legal a { font-size: 13px; color: rgba(255,255,255,0.3); transition: color var(--transition); }
+    .footer-legal a:hover { color: rgba(255,255,255,0.65); }
+
+    /* ───── BACK TO TOP ───── */
+    #btt {
+      position: fixed; bottom: 32px; right: 32px; z-index: 9999;
+      width: 48px; height: 48px; background: var(--orange); border-radius: 10px;
+      display: grid; place-items: center; color: #fff; font-size: 18px;
+      box-shadow: 0 8px 24px rgba(200,98,58,0.4); cursor: pointer; border: none;
+      opacity: 0; transform: translateY(16px); transition: opacity 0.3s, transform 0.3s;
+    }
+    #btt.visible { opacity: 1; transform: translateY(0); }
+    #btt:hover { background: var(--orange-hover); transform: translateY(-2px); }
+
+    /* ───── REVEAL ANIMATION ───── */
+    .reveal { opacity: 0; transform: translateY(36px); transition: opacity 0.75s ease, transform 0.75s ease; }
+    .reveal.in { opacity: 1; transform: none; }
+
+    /* ───── KEYFRAMES ───── */
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
+
+    /* ───── RESPONSIVE ───── */
+    @media (max-width: 1100px) {
+      #navbar, .section-wrap, #testimonials, footer { padding-left: 40px; padding-right: 40px; }
+      .hero-content { padding-left: 40px; padding-right: 40px; }
+      .hero-stats-row { padding: 0 40px; }
+      .sectors-head, .sectors-grid { padding-left: 40px; padding-right: 40px; }
+      .stats-row { padding: 60px 40px; }
+      .about-grid { gap: 56px; }
+      .projects-mosaic .proj-card.span-7,
+      .projects-mosaic .proj-card.span-5 { grid-column: span 6; }
+      .projects-mosaic .proj-card.span-4 { grid-column: span 4; }
+    }
+    @media (max-width: 900px) {
+      .nav-menu, .nav-cta-btn { display: none; }
+      .hamburger { display: flex; }
+      .about-grid { grid-template-columns: 1fr; }
+      .about-visual { max-width: 480px; }
+      .about-img-accent { display: none; }
+      .about-badge { top: 16px; left: 16px; }
+      .sectors-grid { grid-template-columns: 1fr; }
+      .sector-card:first-child { border-radius: 16px 16px 0 0; }
+      .sector-card:last-child { border-radius: 0 0 16px 16px; }
+      .process-steps { grid-template-columns: 1fr 1fr; gap: 32px; }
+      .process-steps::before { display: none; }
+      .stats-row { grid-template-columns: repeat(2,1fr); gap: 0; }
+      .sstat + .sstat::before { display: none; }
+      .sstat { padding: 28px; border: 1px solid rgba(255,255,255,0.1); }
+      .projects-mosaic { grid-template-columns: 1fr; }
+      .proj-card.span-7, .proj-card.span-5, .proj-card.span-4 { grid-column: span 1; }
+      .test-grid { grid-template-columns: 1fr; }
+      .contact-grid { grid-template-columns: 1fr; gap: 48px; }
+      .footer-top { grid-template-columns: 1fr 1fr; gap: 40px; }
+    }
+    @media (max-width: 600px) {
+      .section-wrap { padding: 80px 24px; }
+      #navbar { padding: 0 24px; }
+      .hero-content { padding: 120px 24px 180px; }
+      .hero-stats-row { grid-template-columns: repeat(2,1fr); padding: 0; }
+      .hero-stat + .hero-stat::before { display: none; }
+      .sectors-head, .sectors-grid { padding-left: 24px; padding-right: 24px; }
+      .sectors-head { flex-direction: column; }
+      .sectors-head .lead { text-align: left; }
+      .stats-row { padding: 40px 24px; grid-template-columns: 1fr 1fr; }
+      .hero-headline { letter-spacing: -1px; }
+      .contact-form-card { padding: 32px 28px; }
+      .form-row-2 { grid-template-columns: 1fr; }
+      #testimonials, footer { padding-left: 24px; padding-right: 24px; }
+      .footer-top { grid-template-columns: 1fr; }
+      .footer-bottom { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ════════════ NAVBAR ════════════ -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <a href="#hero" class="nav-logo">
+      <div class="logo-mark">B</div>
+      <div class="logo-text-wrap">
+        <span class="logo-name">BuildCraft</span>
+        <span class="logo-sub">group</span>
+      </div>
+    </a>
+    <ul class="nav-menu">
+      <li><a href="#hero" class="active">Home</a></li>
+      <li><a href="#approach">Our Approach</a></li>
+      <li><a href="#sectors">Our Sectors</a></li>
+      <li><a href="#projects">Our Projects</a></li>
+      <li><a href="#contact">Contact Us</a></li>
+    </ul>
+    <a href="#contact" class="nav-cta-btn">Get a Quote</a>
+    <div class="hamburger" id="hamburger">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile menu -->
+<div class="mobile-nav" id="mobileNav">
+  <div class="mobile-nav-inner">
+    <a href="#hero">Home <i class="fas fa-arrow-right fa-xs"></i></a>
+    <a href="#approach">Our Approach <i class="fas fa-arrow-right fa-xs"></i></a>
+    <a href="#sectors">Our Sectors <i class="fas fa-arrow-right fa-xs"></i></a>
+    <a href="#projects">Our Projects <i class="fas fa-arrow-right fa-xs"></i></a>
+    <a href="#contact">Contact Us <i class="fas fa-arrow-right fa-xs"></i></a>
+    <div class="mobile-nav-cta"><a href="#contact">Get a Free Quote</a></div>
+  </div>
+</div>
+
+<!-- ════════════ HERO ════════════ -->
+<section id="hero">
+  <div class="hero-bg-img"></div>
+  <div class="hero-gradient"></div>
+  <div class="hero-grain"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow"><i class="fas fa-award"></i> Building Excellence Since 2000</div>
+    <h1 class="hero-headline">
+      Building<br>
+      <span class="line2">Tomorrow's</span>
+      <span class="line3">World Today</span>
+    </h1>
+    <p class="hero-sub">From residential communities to commercial landmarks and critical infrastructure, we deliver construction excellence backed by 25+ years of proven expertise.</p>
+    <div class="hero-actions">
+      <a href="#projects" class="btn btn-filled">View Our Projects <i class="fas fa-arrow-right"></i></a>
+      <a href="#approach" class="btn btn-outline">Our Approach <i class="fas fa-arrow-right"></i></a>
+    </div>
+  </div>
+  <div class="hero-bottom">
+    <div class="hero-stats-row">
+      <div class="hero-stat"><div class="hero-stat-num" data-target="500">0</div><div class="hero-stat-lbl">Projects Completed</div></div>
+      <div class="hero-stat"><div class="hero-stat-num" data-target="25">0</div><div class="hero-stat-lbl">Years Experience</div></div>
+      <div class="hero-stat"><div class="hero-stat-num" data-target="98">0</div><div class="hero-stat-lbl">Client Satisfaction %</div></div>
+      <div class="hero-stat"><div class="hero-stat-num" data-target="120">0</div><div class="hero-stat-lbl">Expert Team Members</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════ ABOUT / APPROACH ════════════ -->
+<section id="approach">
+  <div class="section-wrap">
+    <div class="section-inner">
+      <div class="about-grid">
+        <div class="about-visual reveal">
+          <img src="https://images.unsplash.com/photo-1590725140246-20acddc1ec6d?w=900&q=85" alt="Construction site workers" class="about-img-main">
+          <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=700&q=80" alt="Construction overview" class="about-img-accent">
+          <div class="about-badge">
+            <div class="about-badge-num">25+</div>
+            <div class="about-badge-txt">Years of Excellence</div>
+          </div>
+        </div>
+        <div class="about-text reveal">
+          <p class="eyebrow">Our Approach</p>
+          <h2 class="h2">We Build With <em>Purpose</em> & Precision</h2>
+          <p class="lead">Our methodology combines time-tested construction practices with modern innovation. Every project begins with deep understanding of our client's vision and ends with a structure that exceeds expectations.</p>
+          <div class="about-features">
+            <div class="feat-item">
+              <div class="feat-icon"><i class="fas fa-drafting-compass"></i></div>
+              <div>
+                <div class="feat-title">Meticulous Planning</div>
+                <div class="feat-desc">Every project starts with comprehensive planning — from site analysis to material sourcing — ensuring zero delays and no cost overruns.</div>
+              </div>
+            </div>
+            <div class="feat-item">
+              <div class="feat-icon"><i class="fas fa-shield-alt"></i></div>
+              <div>
+                <div class="feat-title">Safety First Culture</div>
+                <div class="feat-desc">Our ISO-certified safety protocols have maintained a zero major-incident record across 500+ projects spanning two decades.</div>
+              </div>
+            </div>
+            <div class="feat-item">
+              <div class="feat-icon"><i class="fas fa-leaf"></i></div>
+              <div>
+                <div class="feat-title">Sustainable Building</div>
+                <div class="feat-desc">We integrate green building practices and energy-efficient materials to reduce environmental impact without compromising quality.</div>
+              </div>
+            </div>
+            <div class="feat-item">
+              <div class="feat-icon"><i class="fas fa-handshake"></i></div>
+              <div>
+                <div class="feat-title">Client Partnership</div>
+                <div class="feat-desc">We maintain transparent communication throughout every phase, treating clients as true partners in the construction journey.</div>
+              </div>
+            </div>
+          </div>
+          <div class="about-cta">
+            <a href="#contact" class="btn btn-filled">Start Your Project <i class="fas fa-arrow-right"></i></a>
+            <a href="#process" class="about-cta-link">Our Process <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════ SECTORS ════════════ -->
+<section id="sectors">
+  <div class="sectors-head reveal">
+    <div>
+      <p class="eyebrow" style="color:rgba(200,98,58,0.85)">Our Sectors</p>
+      <h2 class="h2">Industries We <em>Serve</em></h2>
+    </div>
+    <p class="lead">From private homes to large-scale infrastructure, our expertise spans every construction domain with equal mastery.</p>
+  </div>
+  <div class="sectors-grid">
+    <div class="sector-card reveal">
+      <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=700&q=85" alt="Residential" class="sector-img">
+      <div class="sector-content">
+        <div class="sector-icon-wrap"><i class="fas fa-home"></i></div>
+        <div class="sector-name">Residential</div>
+        <div class="sector-blurb">Custom homes, housing communities, and luxury residential complexes built to the highest standards of comfort and durability.</div>
+        <a href="#contact" class="sector-link"><i class="fas fa-arrow-right"></i> Explore Residential</a>
+      </div>
+    </div>
+    <div class="sector-card reveal">
+      <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=700&q=85" alt="Commercial" class="sector-img">
+      <div class="sector-content">
+        <div class="sector-icon-wrap"><i class="fas fa-building"></i></div>
+        <div class="sector-name">Commercial</div>
+        <div class="sector-blurb">Office towers, retail centers, hotels, and mixed-use developments that define skylines and drive economic growth.</div>
+        <a href="#contact" class="sector-link"><i class="fas fa-arrow-right"></i> Explore Commercial</a>
+      </div>
+    </div>
+    <div class="sector-card reveal">
+      <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=700&q=85" alt="Infrastructure" class="sector-img">
+      <div class="sector-content">
+        <div class="sector-icon-wrap"><i class="fas fa-road"></i></div>
+        <div class="sector-name">Infrastructure</div>
+        <div class="sector-blurb">Roads, bridges, utilities, and civic infrastructure projects that connect communities and power entire regions.</div>
+        <a href="#contact" class="sector-link"><i class="fas fa-arrow-right"></i> Explore Infrastructure</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════ PROCESS ════════════ -->
+<section id="process">
+  <div class="section-wrap">
+    <div class="section-inner">
+      <div class="process-intro reveal">
+        <p class="eyebrow" style="justify-content:center">How We Work</p>
+        <h2 class="h2" style="text-align:center">Our Proven <em>Process</em></h2>
+        <p class="lead">Four disciplined steps that transform your vision into a structure built to last generations.</p>
+      </div>
+      <div class="process-steps">
+        <div class="process-step reveal">
+          <div class="step-num">01</div>
+          <div class="step-title">Consultation & Vision</div>
+          <div class="step-desc">We listen deeply to understand your project goals, site conditions, budget, and timeline before a single drawing is made.</div>
+        </div>
+        <div class="process-step reveal">
+          <div class="step-num">02</div>
+          <div class="step-title">Design & Planning</div>
+          <div class="step-desc">Our architects and engineers develop detailed plans, specifications, and permit documentation for a seamless build.</div>
+        </div>
+        <div class="process-step reveal">
+          <div class="step-num">03</div>
+          <div class="step-title">Construction</div>
+          <div class="step-desc">Our skilled teams execute with precision, maintaining rigorous quality checks and safety standards at every stage.</div>
+        </div>
+        <div class="process-step reveal">
+          <div class="step-num">04</div>
+          <div class="step-title">Handover & Support</div>
+          <div class="step-desc">We deliver on time, walk you through every detail, and provide ongoing maintenance support after completion.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════ STATS BANNER ════════════ -->
+<div class="stats-banner">
+  <div class="stats-row">
+    <div class="sstat reveal"><div class="sstat-num" data-target="500">0</div><div class="sstat-lbl">Projects Completed</div></div>
+    <div class="sstat reveal"><div class="sstat-num" data-target="25">0</div><div class="sstat-lbl">Years Experience</div></div>
+    <div class="sstat reveal"><div class="sstat-num" data-target="98">0</div><div class="sstat-lbl">Client Satisfaction %</div></div>
+    <div class="sstat reveal"><div class="sstat-num" data-target="12">0</div><div class="sstat-lbl">Awards Won</div></div>
+  </div>
+</div>
+
+<!-- ════════════ PROJECTS ════════════ -->
+<section id="projects">
+  <div class="section-wrap">
+    <div class="section-inner">
+      <div class="projects-header reveal">
+        <div>
+          <p class="eyebrow">Our Projects</p>
+          <h2 class="h2">Featured <em>Work</em></h2>
+        </div>
+        <a href="#contact" class="btn btn-filled" style="white-space:nowrap">All Projects <i class="fas fa-arrow-right"></i></a>
+      </div>
+      <div class="projects-filters reveal">
+        <button class="filter-pill active" data-filter="all">All Projects</button>
+        <button class="filter-pill" data-filter="residential">Residential</button>
+        <button class="filter-pill" data-filter="commercial">Commercial</button>
+        <button class="filter-pill" data-filter="infrastructure">Infrastructure</button>
+      </div>
+      <div class="projects-mosaic">
+        <div class="proj-card span-7 reveal" data-cat="commercial">
+          <div class="proj-img-wrap">
+            <img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=1000&q=85" class="proj-img" alt="Skyline Tower">
+            <span class="proj-badge">Commercial</span>
+            <span class="proj-year">2023</span>
+          </div>
+          <div class="proj-body">
+            <h3 class="proj-title">Skyline Corporate Tower</h3>
+            <div class="proj-meta">
+              <span><i class="fas fa-map-marker-alt"></i> Downtown Metro</span>
+              <span><i class="fas fa-ruler-combined"></i> 45 Floors / 180,000 sq ft</span>
+              <span><i class="fas fa-clock"></i> 36 Months</span>
+            </div>
+          </div>
+        </div>
+        <div class="proj-card span-5 reveal" data-cat="residential">
+          <div class="proj-img-wrap">
+            <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=800&q=85" class="proj-img" alt="Greenview Estates">
+            <span class="proj-badge">Residential</span>
+            <span class="proj-year">2022</span>
+          </div>
+          <div class="proj-body">
+            <h3 class="proj-title">Greenview Luxury Estates</h3>
+            <div class="proj-meta">
+              <span><i class="fas fa-map-marker-alt"></i> North Hills</span>
+              <span><i class="fas fa-home"></i> 48 Units</span>
+            </div>
+          </div>
+        </div>
+        <div class="proj-card span-4 reveal" data-cat="infrastructure">
+          <div class="proj-img-wrap">
+            <img src="https://images.unsplash.com/photo-1513828583688-c52646db42da?w=700&q=85" class="proj-img" alt="Harbor Bridge">
+            <span class="proj-badge">Infrastructure</span>
+            <span class="proj-year">2023</span>
+          </div>
+          <div class="proj-body">
+            <h3 class="proj-title">Harbor Bridge Expansion</h3>
+            <div class="proj-meta">
+              <span><i class="fas fa-map-marker-alt"></i> City Harbor</span>
+            </div>
+          </div>
+        </div>
+        <div class="proj-card span-4 reveal" data-cat="commercial">
+          <div class="proj-img-wrap">
+            <img src="https://images.unsplash.com/photo-1568992688065-536aad8a12f6?w=700&q=85" class="proj-img" alt="Grand Plaza Hotel">
+            <span class="proj-badge">Commercial</span>
+            <span class="proj-year">2021</span>
+          </div>
+          <div class="proj-body">
+            <h3 class="proj-title">Grand Plaza Hotel</h3>
+            <div class="proj-meta">
+              <span><i class="fas fa-map-marker-alt"></i> City Center</span>
+            </div>
+          </div>
+        </div>
+        <div class="proj-card span-4 reveal" data-cat="residential">
+          <div class="proj-img-wrap">
+            <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=700&q=85" class="proj-img" alt="Lakeside Villas">
+            <span class="proj-badge">Residential</span>
+            <span class="proj-year">2022</span>
+          </div>
+          <div class="proj-body">
+            <h3 class="proj-title">Lakeside Luxury Villas</h3>
+            <div class="proj-meta">
+              <span><i class="fas fa-map-marker-alt"></i> East Lake</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════ TESTIMONIALS ════════════ -->
+<section id="testimonials">
+  <div class="test-inner">
+    <p class="eyebrow" style="color:rgba(200,98,58,0.85)">Client Reviews</p>
+    <h2 class="h2 reveal">What Our Clients <em>Say</em></h2>
+    <div class="test-grid">
+      <div class="test-card reveal">
+        <div class="test-stars">
+          <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+        </div>
+        <p class="test-text">"BuildCraft delivered our corporate headquarters on time and under budget. The quality of craftsmanship is extraordinary — our employees love the space and clients are always impressed."</p>
+        <div class="test-author">
+          <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&q=80" class="test-avatar" alt="James">
+          <div>
+            <div class="test-name">James Hartwell</div>
+            <div class="test-role">CEO, Hartwell Financial Group</div>
+          </div>
+        </div>
+      </div>
+      <div class="test-card reveal">
+        <div class="test-stars">
+          <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+        </div>
+        <p class="test-text">"From the first consultation to final handover, the team was professional, transparent, and genuinely invested in our vision. Our Greenview home is everything we dreamed of."</p>
+        <div class="test-author">
+          <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100&q=80" class="test-avatar" alt="Sarah">
+          <div>
+            <div class="test-name">Sarah Mitchell</div>
+            <div class="test-role">Homeowner, Greenview Estates</div>
+          </div>
+        </div>
+      </div>
+      <div class="test-card reveal">
+        <div class="test-stars">
+          <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+        </div>
+        <p class="test-text">"The Harbor Bridge project was massive in scope and complexity. BuildCraft handled every challenge with expertise and delivered a landmark structure the whole city is proud of."</p>
+        <div class="test-author">
+          <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&q=80" class="test-avatar" alt="Robert">
+          <div>
+            <div class="test-name">Robert Chen</div>
+            <div class="test-role">Director of Infrastructure, City Council</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════ CONTACT ════════════ -->
+<section id="contact">
+  <div class="section-wrap">
+    <div class="section-inner">
+      <div class="contact-grid">
+        <div class="contact-info reveal">
+          <p class="eyebrow">Contact Us</p>
+          <h2 class="h2">Let's Build <em>Together</em></h2>
+          <p class="lead">Ready to start your project? Our team of experts is here to turn your vision into reality. Contact us for a free consultation.</p>
+          <div class="cinfo-items">
+            <div class="cinfo-item">
+              <div class="cinfo-icon"><i class="fas fa-map-marker-alt"></i></div>
+              <div>
+                <div class="cinfo-label">Head Office</div>
+                <div class="cinfo-val">123 Construction Avenue, Building District<br>Metro City, MC 10001</div>
+              </div>
+            </div>
+            <div class="cinfo-item">
+              <div class="cinfo-icon"><i class="fas fa-phone"></i></div>
+              <div>
+                <div class="cinfo-label">Phone</div>
+                <div class="cinfo-val">+1 (555) 000-BUILD<br>+1 (555) 000-2845</div>
+              </div>
+            </div>
+            <div class="cinfo-item">
+              <div class="cinfo-icon"><i class="fas fa-envelope"></i></div>
+              <div>
+                <div class="cinfo-label">Email</div>
+                <div class="cinfo-val">info@buildcraft.com<br>projects@buildcraft.com</div>
+              </div>
+            </div>
+            <div class="cinfo-item">
+              <div class="cinfo-icon"><i class="fas fa-clock"></i></div>
+              <div>
+                <div class="cinfo-label">Office Hours</div>
+                <div class="cinfo-val">Monday – Friday: 8:00am – 6:00pm<br>Saturday: 9:00am – 1:00pm</div>
+              </div>
+            </div>
+          </div>
+          <div class="contact-social">
+            <p>Follow Us</p>
+            <div class="social-icons">
+              <a href="#" class="social-icon"><i class="fab fa-linkedin-in"></i></a>
+              <a href="#" class="social-icon"><i class="fab fa-facebook-f"></i></a>
+              <a href="#" class="social-icon"><i class="fab fa-instagram"></i></a>
+              <a href="#" class="social-icon"><i class="fab fa-youtube"></i></a>
+              <a href="#" class="social-icon"><i class="fab fa-twitter"></i></a>
+            </div>
+          </div>
+        </div>
+        <div class="reveal">
+          <div class="contact-form-card">
+            <h3>Send Us a Message</h3>
+            <div class="form-row-2">
+              <div class="fgrp">
+                <label>First Name</label>
+                <input type="text" placeholder="John">
+              </div>
+              <div class="fgrp">
+                <label>Last Name</label>
+                <input type="text" placeholder="Smith">
+              </div>
+            </div>
+            <div class="form-row-2">
+              <div class="fgrp">
+                <label>Email Address</label>
+                <input type="email" placeholder="john@company.com">
+              </div>
+              <div class="fgrp">
+                <label>Phone Number</label>
+                <input type="tel" placeholder="+1 (555) 000-0000">
+              </div>
+            </div>
+            <div class="fgrp">
+              <label>Company / Organization</label>
+              <input type="text" placeholder="Your Company Name">
+            </div>
+            <div class="fgrp">
+              <label>Project Type</label>
+              <select>
+                <option value="">Select project type...</option>
+                <option>Residential Construction</option>
+                <option>Commercial Development</option>
+                <option>Infrastructure Project</option>
+                <option>Industrial Construction</option>
+                <option>Renovation / Remodeling</option>
+                <option>Consultation Only</option>
+              </select>
+            </div>
+            <div class="form-row-2">
+              <div class="fgrp">
+                <label>Estimated Budget</label>
+                <select>
+                  <option value="">Select range...</option>
+                  <option>Under $500K</option>
+                  <option>$500K – $2M</option>
+                  <option>$2M – $10M</option>
+                  <option>$10M – $50M</option>
+                  <option>$50M+</option>
+                </select>
+              </div>
+              <div class="fgrp">
+                <label>Timeline</label>
+                <select>
+                  <option value="">When to start?</option>
+                  <option>Immediately</option>
+                  <option>1-3 Months</option>
+                  <option>3-6 Months</option>
+                  <option>6-12 Months</option>
+                  <option>Planning Stage</option>
+                </select>
+              </div>
+            </div>
+            <div class="fgrp">
+              <label>Project Details</label>
+              <textarea placeholder="Tell us about your project — location, scope, specific requirements..."></textarea>
+            </div>
+            <div class="form-check">
+              <input type="checkbox" id="consent" checked>
+              <label for="consent">I agree to the <a href="#">Privacy Policy</a> and consent to being contacted about my project enquiry.</label>
+            </div>
+            <button class="submit-btn" id="submitBtn">Send Message <i class="fas fa-paper-plane"></i></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════ MAP ════════════ -->
+<div class="map-strip">
+  <iframe
+    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d387193.3059353029!2d-74.25986548248684!3d40.69714941932609!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c24fa5d33f083b%3A0xc80b8f06e177fe62!2sNew%20York%2C%20NY%2C%20USA!5e0!3m2!1sen!2s!4v1680000000000!5m2!1sen!2s"
+    allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Office Location">
+  </iframe>
+  <div class="map-overlay"></div>
+</div>
+
+<!-- ════════════ FOOTER ════════════ -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div>
+        <a href="#hero" class="nav-logo">
+          <div class="logo-mark">B</div>
+          <div class="logo-text-wrap">
+            <span class="logo-name">BuildCraft</span>
+            <span class="logo-sub">group</span>
+          </div>
+        </a>
+        <p class="footer-brand-desc">A leading construction firm delivering residential, commercial, and infrastructure projects with 25+ years of experience and 500+ completed projects worldwide.</p>
+        <div class="footer-socials">
+          <a href="#" class="fsoc"><i class="fab fa-linkedin-in"></i></a>
+          <a href="#" class="fsoc"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" class="fsoc"><i class="fab fa-instagram"></i></a>
+          <a href="#" class="fsoc"><i class="fab fa-youtube"></i></a>
+          <a href="#" class="fsoc"><i class="fab fa-twitter"></i></a>
+        </div>
+      </div>
+      <div class="fcol">
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="#hero">Home</a></li>
+          <li><a href="#approach">Our Approach</a></li>
+          <li><a href="#sectors">Our Sectors</a></li>
+          <li><a href="#projects">Our Projects</a></li>
+          <li><a href="#process">Our Process</a></li>
+          <li><a href="#contact">Contact Us</a></li>
+        </ul>
+      </div>
+      <div class="fcol">
+        <h4>Our Services</h4>
+        <ul>
+          <li><a href="#sectors">Residential</a></li>
+          <li><a href="#sectors">Commercial</a></li>
+          <li><a href="#sectors">Infrastructure</a></li>
+          <li><a href="#sectors">Industrial</a></li>
+          <li><a href="#sectors">Renovation</a></li>
+          <li><a href="#contact">Consultation</a></li>
+        </ul>
+      </div>
+      <div class="fcol footer-newsletter">
+        <h4>Stay Updated</h4>
+        <p>Subscribe for project updates, construction insights, and industry news.</p>
+        <div class="newsletter-form">
+          <input type="email" placeholder="Your email address">
+          <button>Subscribe</button>
+        </div>
+        <div style="margin-top:24px">
+          <p style="font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,0.35);margin-bottom:12px">Certifications</p>
+          <div style="display:flex;gap:12px;flex-wrap:wrap">
+            <div style="background:rgba(255,255,255,0.06);border-radius:6px;padding:8px 14px;font-size:11px;color:rgba(255,255,255,0.45);font-weight:600">ISO 9001</div>
+            <div style="background:rgba(255,255,255,0.06);border-radius:6px;padding:8px 14px;font-size:11px;color:rgba(255,255,255,0.45);font-weight:600">ISO 45001</div>
+            <div style="background:rgba(255,255,255,0.06);border-radius:6px;padding:8px 14px;font-size:11px;color:rgba(255,255,255,0.45);font-weight:600">LEED</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2024 BuildCraft Group. All rights reserved.</p>
+      <div class="footer-legal">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+        <a href="#">Cookie Policy</a>
+        <a href="#">Sitemap</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- Back to top -->
+<button id="btt" aria-label="Back to top"><i class="fas fa-chevron-up"></i></button>
+
+<!-- ════════════ SCRIPTS ════════════ -->
+<script>
+  /* ── Navbar ── */
+  const navbar = document.getElementById('navbar');
+  const btt = document.getElementById('btt');
+  window.addEventListener('scroll', () => {
+    const y = window.scrollY;
+    navbar.classList.toggle('scrolled', y > 60);
+    btt.classList.toggle('visible', y > 500);
+    // Active nav link
+    document.querySelectorAll('.nav-menu a').forEach(a => {
+      const id = a.getAttribute('href').replace('#','');
+      const sec = document.getElementById(id);
+      if (!sec) return;
+      const r = sec.getBoundingClientRect();
+      a.classList.toggle('active', r.top <= 100 && r.bottom >= 100);
+    });
+  });
+
+  /* ── Mobile hamburger ── */
+  const ham = document.getElementById('hamburger');
+  const mNav = document.getElementById('mobileNav');
+  ham.addEventListener('click', () => {
+    ham.classList.toggle('open');
+    mNav.classList.toggle('open');
+  });
+  mNav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+    ham.classList.remove('open');
+    mNav.classList.remove('open');
+  }));
+
+  /* ── Back to top ── */
+  btt.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+  /* ── Reveal on scroll ── */
+  const revObserver = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        const siblings = [...e.target.parentElement.children].filter(c => c.classList.contains('reveal'));
+        const idx = siblings.indexOf(e.target);
+        setTimeout(() => e.target.classList.add('in'), idx * 90);
+        revObserver.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -60px 0px' });
+  document.querySelectorAll('.reveal').forEach(el => revObserver.observe(el));
+
+  /* ── Count-up ── */
+  function countUp(el) {
+    const target = parseInt(el.dataset.target);
+    const isPercent = el.parentElement.querySelector('.hero-stat-lbl, .sstat-lbl')?.textContent.includes('%');
+    const suffix = isPercent ? '%' : '+';
+    const duration = 1600;
+    const start = performance.now();
+    const easeOut = t => 1 - Math.pow(1 - t, 3);
+    function tick(now) {
+      const progress = Math.min((now - start) / duration, 1);
+      el.textContent = Math.round(easeOut(progress) * target) + suffix;
+      if (progress < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+  const cntObs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        countUp(e.target);
+        cntObs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.5 });
+  document.querySelectorAll('[data-target]').forEach(el => cntObs.observe(el));
+
+  /* ── Project filters ── */
+  document.querySelectorAll('.filter-pill').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.filter-pill').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const filter = btn.dataset.filter;
+      document.querySelectorAll('.proj-card').forEach(card => {
+        const show = filter === 'all' || card.dataset.cat === filter;
+        card.style.display = show ? '' : 'none';
+      });
+    });
+  });
+
+  /* ── Form submit ── */
+  document.getElementById('submitBtn').addEventListener('click', function(e) {
+    e.preventDefault();
+    const btn = this;
+    btn.disabled = true;
+    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
+    setTimeout(() => {
+      btn.classList.add('success');
+      btn.innerHTML = '<i class="fas fa-check"></i> Message Sent Successfully!';
+      setTimeout(() => {
+        btn.classList.remove('success');
+        btn.innerHTML = 'Send Message <i class="fas fa-paper-plane"></i>';
+        btn.disabled = false;
+      }, 4000);
+    }, 1800);
+  });
+</script>
+</body>
+</html>
